@@ -99,7 +99,7 @@ class ToolsPlugin(PluginBase):
                 "词库为空。请把 dictionary.json（格式 {\"英文\": \"中文\"}）"
                 "放到插件 data/ 目录后重启。"
             )
-        hits = [w for w in self._dictionary.keys() if keyword in w]
+        hits = [w for w in self._dictionary if keyword in w]
         if not hits:
             return f"未找到包含「{keyword}」的单词"
         lines = "\n".join(f"{i + 1}. {w}" for i, w in enumerate(hits))
@@ -160,8 +160,9 @@ class ToolsPlugin(PluginBase):
                 "Accept-Language": "zh-CN,zh;q=0.9",
             }
             timeout = aiohttp.ClientTimeout(total=10)
-            async with aiohttp.ClientSession() as session:
-                async with session.get(search_url, headers=headers, timeout=timeout) as resp:
+            async with aiohttp.ClientSession() as session, session.get(
+                search_url, headers=headers, timeout=timeout
+            ) as resp:
                     if resp.status != 200:
                         return f"搜索失败，状态码：{resp.status}"
                     html = await resp.text(encoding="utf-8")

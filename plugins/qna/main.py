@@ -215,5 +215,5 @@ class QnaPlugin(PluginBase):
 
     def _clear_all_answers(self) -> None:
         self._precise, self._fuzzy = {}, {}
-        asyncio.ensure_future(self._save_bucket(PRECISE_FILE, self._precise))
-        asyncio.ensure_future(self._save_bucket(FUZZY_FILE, self._fuzzy))
+        self.create_task(self._save_bucket(PRECISE_FILE, self._precise))
+        self.create_task(self._save_bucket(FUZZY_FILE, self._fuzzy))
