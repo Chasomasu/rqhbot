@@ -33,8 +33,8 @@ class NumberToChinese:
             return "零"
         if len(s) > 36:
             raise ValueError(f"数字过长，最大支持36位数，当前为{len(s)}位")
-        result, group = "", 0
-        for i in range(len(s), 0, -4):
+        result = ""
+        for group, i in enumerate(range(len(s), 0, -4)):
             start = max(0, i - 4)
             section = int(s[start:i]) if s[start:i] else 0
             if section != 0:
@@ -44,7 +44,6 @@ class NumberToChinese:
                 result = chunk + result
             elif group > 0 and result and not result.startswith("零"):
                 result = "零" + result
-            group += 1
         if result.startswith("一十"):
             result = result[1:]
         return result
