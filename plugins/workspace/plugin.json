@@ -1,8 +1,10 @@
 {
   "name": "workspace",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "受限工作区：在 data/workspace 沙箱内读写文本文件",
-  "author": "",
+  "author": "rqh",
   "enabled": true,
-  "priority": 86
+  "priority": 86,
+  "dependencies": [],
+  "python_requires": ">=3.10"
 }

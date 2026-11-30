@@ -1,8 +1,10 @@
 {
   "name": "search",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "搜索：DuckDuckGo 关键词搜索，返回前 5 条结果",
-  "author": "",
+  "author": "rqh",
   "enabled": true,
-  "priority": 81
+  "priority": 81,
+  "dependencies": ["ddgs"],
+  "python_requires": ">=3.10"
 }

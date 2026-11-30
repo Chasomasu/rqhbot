@@ -1,8 +1,10 @@
 {
   "name": "webpage",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "网页：抓取指定 URL 的标题与正文文本",
-  "author": "",
+  "author": "rqh",
   "enabled": true,
-  "priority": 82
+  "priority": 82,
+  "dependencies": ["requests", "beautifulsoup4"],
+  "python_requires": ">=3.10"
 }

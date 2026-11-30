@@ -12,7 +12,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 import re
 from typing import Any
@@ -195,13 +194,13 @@ class QnaPlugin(PluginBase):
     def _add_answer(self, question: str, answer: str, fuzzy: bool = False) -> None:
         bucket, path = self._get_bucket(fuzzy)
         bucket[question.strip()] = answer.strip()
-        asyncio.ensure_future(self._save_bucket(path, bucket))
+        self.create_task(self._save_bucket(path, bucket))
 
     def _update_answer(self, question: str, new_answer: str) -> bool:
         for bucket, path in (self._precise, PRECISE_FILE), (self._fuzzy, FUZZY_FILE):
             if question in bucket:
                 bucket[question] = new_answer.strip()
-                asyncio.ensure_future(self._save_bucket(path, bucket))
+                self.create_task(self._save_bucket(path, bucket))
                 return True
         return False
 
@@ -210,7 +209,7 @@ class QnaPlugin(PluginBase):
         for bucket, path in (self._precise, PRECISE_FILE), (self._fuzzy, FUZZY_FILE):
             if question in bucket:
                 del bucket[question]
-                asyncio.ensure_future(self._save_bucket(path, bucket))
+                self.create_task(self._save_bucket(path, bucket))
                 changed = True
         return changed
 

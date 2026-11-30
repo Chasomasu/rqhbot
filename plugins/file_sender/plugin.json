@@ -1,8 +1,10 @@
 {
   "name": "file_sender",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "文件发送：列出 data/workspace 沙箱文件并返回「发文件」的服务器路径",
-  "author": "",
+  "author": "rqh",
   "enabled": true,
-  "priority": 85
+  "priority": 85,
+  "dependencies": [],
+  "python_requires": ">=3.10"
 }
