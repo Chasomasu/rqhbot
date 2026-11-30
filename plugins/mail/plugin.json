@@ -1,0 +1,10 @@
+{
+  "name": "mail",
+  "version": "2.0.0",
+  "description": "邮件只读助手：基于 agently-cli 查看状态/收件箱/读邮件/搜索/下载附件",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 84,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}

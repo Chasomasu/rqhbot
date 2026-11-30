@@ -1,0 +1,8 @@
+{
+  "name": "screenshot",
+  "version": "1.0.0",
+  "description": "截图：Playwright 无头浏览器对网页截图并保存到本地",
+  "author": "",
+  "enabled": true,
+  "priority": 83
+}

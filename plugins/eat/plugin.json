@@ -1,0 +1,10 @@
+{
+  "name": "eat",
+  "version": "2.0.0",
+  "description": "今天吃什么：从报菜名词库随机推荐餐食",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 80,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}

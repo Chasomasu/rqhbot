@@ -1,0 +1,10 @@
+{
+  "name": "diary",
+  "version": "2.0.0",
+  "description": "主题日记：自动记录群消息，支持按日期/关键词/主题查询",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 60,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}

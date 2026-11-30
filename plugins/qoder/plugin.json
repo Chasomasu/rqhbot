@@ -1,0 +1,10 @@
+{
+  "name": "qoder",
+  "version": "2.0.0",
+  "description": "Qoder Agent 编码任务：通过 qodercn-agent-sdk 在工作区执行代码类任务",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 87,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}

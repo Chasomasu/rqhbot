@@ -1,0 +1,8 @@
+{
+  "name": "search",
+  "version": "1.0.0",
+  "description": "搜索：DuckDuckGo 关键词搜索，返回前 5 条结果",
+  "author": "",
+  "enabled": true,
+  "priority": 81
+}

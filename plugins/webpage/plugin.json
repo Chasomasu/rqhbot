@@ -1,0 +1,8 @@
+{
+  "name": "webpage",
+  "version": "1.0.0",
+  "description": "网页：抓取指定 URL 的标题与正文文本",
+  "author": "",
+  "enabled": true,
+  "priority": 82
+}

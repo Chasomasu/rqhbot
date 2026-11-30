@@ -1,0 +1,10 @@
+{
+  "name": "token_stats",
+  "version": "2.0.0",
+  "description": "Token 用量统计：读取本地 JSONL 用量账本，按模型/日期汇总",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 89,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}

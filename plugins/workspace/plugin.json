@@ -1,0 +1,8 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "受限工作区：在 data/workspace 沙箱内读写文本文件",
+  "author": "",
+  "enabled": true,
+  "priority": 86
+}

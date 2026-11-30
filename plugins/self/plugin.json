@@ -1,0 +1,10 @@
+{
+  "name": "self",
+  "version": "2.0.0",
+  "description": "插件自省：查看已加载插件清单与 manifest 详情",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 90,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}

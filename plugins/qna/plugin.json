@@ -1,0 +1,10 @@
+{
+  "name": "qna",
+  "version": "2.0.0",
+  "description": "本地问答库：精确/模糊匹配与管理命令",
+  "author": "rqh",
+  "enabled": true,
+  "priority": 40,
+  "dependencies": [],
+  "python_requires": ">=3.10"
+}
