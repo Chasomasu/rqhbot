@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """主题日记插件（标准版）
 
 自动记录群消息到插件目录 ``data/<group_id>/<YYYY-MM-DD>.jsonl``，
@@ -245,7 +244,7 @@ class DiaryPlugin(PluginBase):
         json_path = directory / (date + ".json")
         if json_path.exists():
             try:
-                with open(json_path, "r", encoding="utf-8") as f:
+                with open(json_path, encoding="utf-8") as f:
                     data = json.load(f)
                 if isinstance(data, dict) and isinstance(data.get("entries"), list):
                     entries.extend(data["entries"])
@@ -255,7 +254,7 @@ class DiaryPlugin(PluginBase):
         jsonl_path = directory / (date + ".jsonl")
         if jsonl_path.exists():
             try:
-                with open(jsonl_path, "r", encoding="utf-8") as f:
+                with open(jsonl_path, encoding="utf-8") as f:
                     for line in f:
                         line = line.strip()
                         if not line:

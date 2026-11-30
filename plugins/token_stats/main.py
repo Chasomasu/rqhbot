@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Token 用量统计插件（标准版）
 
 读取插件目录 ``data/token_stats`` 下的 *.jsonl 用量记录文件，
@@ -125,7 +124,7 @@ class TokenStatsPlugin(PluginBase):
         rows: list[dict[str, Any]] = []
         for path in sorted(glob.glob(os.path.join(self._dir_path(), "*.jsonl"))):
             try:
-                with open(path, "r", encoding="utf-8") as f:
+                with open(path, encoding="utf-8") as f:
                     for line in f:
                         line = line.strip()
                         if not line:
