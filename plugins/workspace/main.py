@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """受限工作区插件（标准版）
 
 在项目根 ``data/workspace`` 沙箱内读写文本文件（与 file_sender 共用同一沙箱）：

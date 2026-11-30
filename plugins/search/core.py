@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """DuckDuckGo 搜索核心逻辑（移植自旧版 SearchTool，已去除 masu 依赖）"""
 
 

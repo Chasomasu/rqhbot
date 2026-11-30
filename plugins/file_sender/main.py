@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """文件发送插件（标准版）
 
 「文件列表」列出项目根 ``data/workspace`` 沙箱内文件，「发文件 <相对路径>」
@@ -12,6 +11,7 @@ import asyncio
 import logging
 import os
 from pathlib import Path, PurePosixPath
+from typing import ClassVar
 
 from sdk.core.events import GroupMessageEvent
 from sdk.pluginsystem import PluginBase, filter_registry
@@ -31,7 +31,7 @@ class FileSenderPlugin(PluginBase):
     """文件发送插件：工作区文件列表与服务器路径获取"""
 
     # 不允许发送的文件扩展名
-    BLOCKED_EXTS = {".py", ".sh", ".bat", ".exe", ".dll", ".so"}
+    BLOCKED_EXTS: ClassVar[set[str]] = {".py", ".sh", ".bat", ".exe", ".dll", ".so"}
     # 单个文件大小上限（MB）
     MAX_SIZE_MB = 50
     # 文件列表最多展示条数

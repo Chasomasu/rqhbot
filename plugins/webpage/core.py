@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """网页抓取核心逻辑（移植自旧版 WebpageTool，已去除 masu 依赖，本地实现 URL 安全校验）"""
 
 import ipaddress
