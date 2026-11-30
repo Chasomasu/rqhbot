@@ -41,6 +41,8 @@ tmp/
 
 # Plugin data
 # 仅忽略运行时数据目录；静态资源（*数据表.json、图片等）必须纳入版本控制
+# 项目根 data/ 为 workspace / file_sender / qoder 共用的运行时沙箱
+data/
 plugins/*/data/
 plugins/*/temp/
 plugins/*/base_data/
