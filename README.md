@@ -7,8 +7,9 @@
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![OneBot](https://img.shields.io/badge/OneBot-11-00b894.svg)
 ![NapCat](https://img.shields.io/badge/NapCat-supported-6c5ce7.svg)
+![SnowLuma](https://img.shields.io/badge/SnowLuma-supported-00cec9.svg)
 
-基于 **NapCat OneBot11** 协议的 Python QQ 机器人框架。
+基于 **OneBot 11** 协议的 Python QQ 机器人框架，支持 **NapCat** 与 **SnowLuma** 后端。
 
 [English](#english) | 中文
 
@@ -21,43 +22,94 @@
 ```
 run.py
  └── sdk  3.9.0 (协议 / 插件 / 配置)
-      └── plugins/  6 个插件
+      └── plugins/  21 个插件
 ```
 
-## 6 个插件
+## 后端适配
+
+顶层 `adapter` 字段选择后端，两套后端均走 OneBot 11 正向 WebSocket，仅默认端口与自动启动能力不同。
+
+| 后端 | 配置段 | 默认地址 | 可自动启动 |
+|------|--------|----------|------------|
+| NapCat | `napcat` | `ws://localhost:3002` | 是 |
+| SnowLuma | `snowluma` | `ws://localhost:3001` | 否 |
+
+```yaml
+adapter: "napcat"        # 或 snowluma
+napcat:
+  ws_url: "ws://localhost:3002"
+  access_token: ""
+snowluma:
+  ws_url: "ws://localhost:3001"
+  access_token: ""
+```
+
+SnowLuma 支持 `instances` 多实例配置，启动前可用 `config_manager.adapter.select_instance()` 交互式切换。
+
+## 21 个插件
+
+### 游戏与娱乐
 
 | 插件 | 功能 | 数据存储 |
 |------|------|----------|
-| rqhspeech | 发言统计 / 排行榜 | JSON 文件 |
-| rqhmain | 综合（运势/天气/新闻/发图） | 无持久化（静态 JSON 资源） |
-| pintu | 拼图游戏 | 内存 |
-| rqhshen | 修仙游戏 | JSON |
-| rqhwenda | 问答匹配 | JSON |
-| group_summary | 群聊总结 | JSONL |
+| rqhshen | 修仙游戏（开灵/打坐/突破/排行榜） | JSON |
+| pintu | 九宫格拼图游戏 | 内存 |
+| eat | 今天吃什么（按时段随机推荐） | 静态 `dishes.json` |
+| qna | 本地问答库（精确/模糊匹配） | 插件 `data/` JSON |
+
+### 群聊统计
+
+| 插件 | 功能 | 数据存储 |
+|------|------|----------|
+| rqhspeech | 发言统计 / 日周月榜 / 每日签到 | JSON 文件 |
+| group_summary | 群聊总结与用户风格报告 | JSONL |
+| analysis | 群词云（基于群总结记录） | 复用 group_summary 数据 |
+| diary | 主题日记（自动记录 + 按日期/关键词/主题查询） | 插件 `data/` JSONL |
+| checkin | 群打卡（连续天数 / 排行榜） | 插件 `data/` JSON |
+| token_stats | Token 用量统计（按模型/日期汇总） | 读取 JSONL 账本 |
+
+### 实用工具
+
+| 插件 | 功能 | 数据存储 |
+|------|------|----------|
+| rqhmain | 综合（运势/天气/新闻/随机图/IP 查询） | 静态 JSON 资源 |
+| rqhwenda | 群内关键字自动问答 | JSON |
+| tools | 查词 / 粗查 / 数字转写 / 搜索 | `data/dictionary.json` |
+| search | DuckDuckGo 关键词搜索 | 无 |
+| webpage | 抓取网页标题与正文 | 无 |
+| screenshot | Playwright 网页截图 | 本地图片 |
+| workspace | 受限工作区读写文本文件 | `data/workspace` |
+| file_sender | 列出并定位工作区文件 | `data/workspace` |
+| mail | 邮件只读查询（agently-cli） | `data/downloads` |
+| qoder | Qoder Agent 编码任务 | `data/workspace` |
+| self | 插件自省（清单与 manifest） | 无 |
+
+> `mail` 需安装 `agently-cli`，`qoder` 需安装 `qodercn-agent-sdk`，缺失时插件会返回安装提示而不影响启动。
 
 ## 数据流
 
 ```
-用户消息 → NapCat WS → SDK EventBus → 插件 filter → 插件 handler → SDK API → NapCat → QQ
+用户消息 → OneBot 11 WS（NapCat / SnowLuma）→ SDK EventBus → 插件 filter → 插件 handler → SDK API → 后端 → QQ
 ```
 
-当前 SDK 特性：事件总线快照分发、filter 命中并发执行、任务异常统一记录、插件卸载顺序优化、`send_event_message` 统一回复。
+当前 SDK 特性：事件总线快照分发、filter 命中并发执行、任务异常统一记录、插件卸载顺序优化、`send_event_message` 统一回复、非幂等接口不自动重试。
 
 ## 核心模块
 
 | 模块 | 说明 |
 |------|------|
-| `NapCatClient` | WebSocket 客户端 + OneBot API 封装 |
+| `OneBotClient` | WebSocket 客户端 + OneBot API 封装（`NapCatClient` 为兼容别名） |
 | `EventBus` | 事件总线（快照分发，并发 handler） |
-| `PluginBase` | 插件基类（配置/数据/任务管理） |
-| `PluginManager` | 插件加载与生命周期管理 |
+| `PluginBase` | 插件基类（配置 / 数据 / 任务管理） |
+| `HotReloadPluginManager` | 插件加载、热重载与生命周期管理 |
 | `BotClient` | 装饰器模式机器人入口 |
+| `AdapterResolver` | 按 `adapter` 字段解析后端连接参数与多实例 |
 
 ## 快速开始
 
 ```bash
 pip install -r requirements.txt
-cp config.yaml.example config.yaml   # 编辑配置
+cp config.yaml.example config.yaml   # 编辑配置，填写 adapter 与 ws_url
 python run.py
 ```
 
@@ -65,8 +117,8 @@ python run.py
 
 ```text
 rqhbot/
-├── sdk/              # 框架核心
-├── plugins/          # 6 个插件
+├── sdk/              # 框架核心（adapter / config / core / pluginsystem）
+├── plugins/          # 21 个插件
 ├── docs/             # 文档
 ├── tests/            # 测试
 ├── config.yaml.example
@@ -97,43 +149,72 @@ pip install .
 ```
 run.py
  └── sdk  3.9.0 (protocol / plugins / config)
-      └── plugins/  6 plugins
+      └── plugins/  21 plugins
 ```
 
-### 6 Plugins
+### Backend Adapters
+
+Pick a backend via the top-level `adapter` field. Both speak OneBot 11 forward WebSocket and differ only in default port and auto-start support.
+
+| Backend | Config section | Default URL | Auto-start |
+|---------|----------------|-------------|------------|
+| NapCat | `napcat` | `ws://localhost:3002` | Yes |
+| SnowLuma | `snowluma` | `ws://localhost:3001` | No |
+
+SnowLuma supports multi-instance config via `instances`, switchable with `config_manager.adapter.select_instance()`.
+
+### 21 Plugins
 
 | Plugin | Description | Storage |
 |--------|-------------|---------|
-| rqhspeech | Message stats / leaderboard | JSON files |
-| rqhmain | Misc (horoscope/weather/news/image) | None (static JSON resources) |
-| pintu | Jigsaw puzzle game | In-memory |
 | rqhshen | Cultivation game | JSON |
-| rqhwenda | Q&A matching | JSON |
-| group_summary | Group chat summary | JSONL |
+| pintu | Jigsaw puzzle game | In-memory |
+| eat | Random meal picker | static `dishes.json` |
+| qna | Local Q&A library | plugin `data/` JSON |
+| rqhspeech | Message stats / leaderboards / check-in | JSON files |
+| group_summary | Group chat summary & user style report | JSONL |
+| analysis | Group word cloud (from group_summary) | reuses group_summary data |
+| diary | Themed diary with date/keyword/topic queries | plugin `data/` JSONL |
+| checkin | Group check-in with streaks / leaderboard | plugin `data/` JSON |
+| token_stats | Token usage stats by model/date | reads JSONL ledger |
+| rqhmain | Misc (horoscope/weather/news/image/IP) | static JSON resources |
+| rqhwenda | Keyword auto-reply | JSON |
+| tools | Dictionary / lookup / number-to-Chinese / search | `data/dictionary.json` |
+| search | DuckDuckGo search | none |
+| webpage | Fetch page title and body | none |
+| screenshot | Playwright page screenshot | local images |
+| workspace | Sandboxed text file read/write | `data/workspace` |
+| file_sender | List and locate workspace files | `data/workspace` |
+| mail | Read-only email lookup (agently-cli) | `data/downloads` |
+| qoder | Qoder Agent coding tasks | `data/workspace` |
+| self | Plugin introspection | none |
+
+> `mail` requires `agently-cli` and `qoder` requires `qodercn-agent-sdk`; both degrade gracefully with an install hint when missing.
 
 ### Data Flow
 
 ```
-User message → NapCat WS → SDK EventBus → Plugin filter → Plugin handler → SDK API → NapCat → QQ
+User message → OneBot 11 WS (NapCat / SnowLuma) → SDK EventBus → plugin filter → handler → SDK API → backend → QQ
 ```
 
-SDK features: EventBus snapshot dispatch, concurrent filter+handler execution, unified task exception logging, plugin unloading order optimization, `send_event_message` unified reply.
+SDK features: EventBus snapshot dispatch, concurrent filter+handler execution, unified task exception logging, optimized plugin unload order, `send_event_message` unified reply, no auto-retry for non-idempotent actions.
 
 ### Core Modules
 
 | Module | Description |
 |--------|-------------|
-| `NapCatClient` | WebSocket client + OneBot API wrapper |
+| `OneBotClient` | WebSocket client + OneBot API wrapper (`NapCatClient` kept as alias) |
 | `EventBus` | Event bus (snapshot dispatch, concurrent handlers) |
 | `PluginBase` | Plugin base class (config / data / task management) |
-| `PluginManager` | Plugin loading & lifecycle management |
+| `HotReloadPluginManager` | Plugin loading, hot reload & lifecycle |
 | `BotClient` | Decorator-based bot entry point |
+| `AdapterResolver` | Resolves backend connection params and instances from `adapter` |
 
 ### Quick Start
 
 ```bash
 pip install -r requirements.txt
-cp config.yaml.example config.yaml   # edit config
+cp config.yaml.example config.yaml   # set adapter and ws_url
 python run.py
 ```
 
